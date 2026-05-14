@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dipti Singh — Java Developer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #e8edf5;
+      --paper: #0f1623;
+      --accent: #4f8ef7;
+      --accent2: #7dd3fc;
+      --muted: #8a9ab8;
+      --border: #1e2d45;
+      --card: #162035;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 1000; opacity: .5;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(15,22,35,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 1.2rem; letter-spacing: .05em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .78rem; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--muted);
+      text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 8rem 4rem 4rem;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+    }
+    .hero-left { position: relative; }
+    .hero-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      font-size: .72rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1.2rem;
+      opacity: 0; animation: fadeUp .6s .2s forwards;
+    }
+    .hero-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp .7s .4s forwards;
+    }
+    .hero-name em { color: var(--accent); font-style: normal; }
+    .hero-desc {
+      font-size: 1.05rem; line-height: 1.8;
+      color: var(--muted); max-width: 42ch;
+      opacity: 0; animation: fadeUp .7s .6s forwards;
+    }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .7s .8s forwards;
+    }
+    .btn {
+      display: inline-block; padding: .85rem 2rem;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .78rem; font-weight: 600;
+      letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; transition: all .25s;
+      cursor: pointer; border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent2); color: var(--paper); }
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .hero-right {
+      display: flex; flex-direction: column; gap: 1.5rem;
+      opacity: 0; animation: fadeUp .8s .5s forwards;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex; align-items: center; gap: 1.5rem;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .stat-card:hover { transform: translateX(8px); box-shadow: -4px 4px 0 var(--accent); }
+    .stat-num {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 2.8rem; color: var(--accent); line-height: 1;
+    }
+    .stat-label { font-size: .85rem; color: var(--muted); line-height: 1.5; }
+
+    .hero-decoration {
+      position: absolute; right: -2rem; top: 50%;
+      transform: translateY(-50%);
+      width: 1px; height: 40%; background: var(--border);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 6rem 4rem; }
+    .section-header {
+      display: flex; align-items: baseline; gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .section-num {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .72rem; font-weight: 600;
+      color: var(--accent); letter-spacing: .2em;
+    }
+    .section-title {
+      font-family: 'Outfit', sans-serif; font-weight: 700;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+    .section-line {
+      flex: 1; height: 1px; background: var(--border);
+    }
+
+    /* ── SKILLS ── */
+    .skills-section { background: #080e18; color: var(--paper); }
+    .skills-section .section-title { color: var(--ink); }
+    .skills-section .section-line { background: #1e2d45; }
+    .skills-section .section-num { color: var(--accent); }
+
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1px; background: #1a2640;
+    }
+    .skill-group {
+      background: #0d1829; padding: 2rem;
+      transition: background .2s;
+    }
+    .skill-group:hover { background: #0a1220; }
+    .skill-group-title {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .7rem; font-weight: 600;
+      letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.2rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .skill-tag {
+      font-size: .8rem; padding: .3rem .8rem;
+      border: 1px solid #1e2d45; color: #8a9ab8;
+      transition: all .2s;
+    }
+    .skill-tag:hover { border-color: var(--accent); color: var(--ink); }
+
+    /* ── EXPERIENCE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .timeline-item {
+      position: relative; margin-bottom: 3rem;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .5s, transform .5s;
+    }
+    .timeline-item.visible { opacity: 1; transform: translateY(0); }
+    .timeline-dot {
+      position: absolute; left: -2.35rem; top: .4rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--paper); border: 2px solid var(--accent);
+    }
+    .timeline-period {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .72rem; font-weight: 600;
+      letter-spacing: .1em; color: var(--accent); margin-bottom: .4rem;
+    }
+    .timeline-role {
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.4rem;
+      margin-bottom: .2rem;
+    }
+    .timeline-company {
+      font-size: .85rem; color: var(--muted); margin-bottom: 1rem;
+    }
+    .timeline-points { list-style: none; }
+    .timeline-points li {
+      font-size: .9rem; line-height: 1.7; color: var(--muted);
+      padding-left: 1.2rem; position: relative; margin-bottom: .4rem;
+    }
+    .timeline-points li::before {
+      content: '→'; position: absolute; left: 0; color: var(--accent);
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .project-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--accent); transform: scaleX(0);
+      transform-origin: left; transition: transform .3s;
+      opacity: .06;
+    }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+    .project-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .66rem; font-weight: 600;
+      letter-spacing: .18em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: .8rem;
+    }
+    .project-title {
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.3rem;
+      margin-bottom: 1rem;
+    }
+    .project-desc { font-size: .88rem; line-height: 1.7; color: var(--muted); }
+    .project-metric {
+      margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--border);
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .76rem; font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* ── AWARDS ── */
+    .awards-section { background: #0a1220; }
+    .awards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .award-card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 2rem; display: flex; gap: 1.5rem; align-items: flex-start;
+      transition: transform .3s;
+    }
+    .award-card:hover { transform: translateY(-3px); }
+    .award-icon {
+      font-size: 2rem; flex-shrink: 0;
+    }
+    .award-name {
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1.15rem;
+      margin-bottom: .3rem;
+    }
+    .award-date {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .7rem; font-weight: 600;
+      color: var(--accent); letter-spacing: .1em; margin-bottom: .6rem;
+    }
+    .award-desc { font-size: .85rem; line-height: 1.6; color: var(--muted); }
+
+    /* ── CERTS ── */
+    .certs-list { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .cert-item {
+      background: var(--card); border: 1px solid var(--border);
+      padding: .8rem 1.4rem;
+      font-size: .85rem; display: flex; align-items: center; gap: .6rem;
+      transition: border-color .2s;
+    }
+    .cert-item:hover { border-color: var(--accent); }
+    .cert-item span { color: var(--accent); }
+
+    /* ── CONTACT ── */
+    .contact-section {
+      background: #080e18; color: var(--paper); text-align: center;
+    }
+    .contact-section .section-title { color: var(--ink); }
+    .contact-section .section-line { background: #1e2d45; }
+    .contact-section .section-num { color: var(--accent); }
+    .contact-tagline {
+      font-family: 'Outfit', sans-serif; font-weight: 600;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: 2.5rem; line-height: 1.3;
+      max-width: 600px; margin-left: auto; margin-right: auto;
+    }
+    .contact-tagline em { color: var(--accent); font-style: normal; }
+    .contact-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .contact-link {
+      display: flex; align-items: center; gap: .6rem;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .8rem; font-weight: 500;
+      letter-spacing: .05em; color: var(--muted);
+      text-decoration: none; padding: .7rem 1.5rem;
+      border: 1px solid #1e2d45; transition: all .2s;
+    }
+    .contact-link:hover { color: var(--ink); border-color: var(--accent); }
+
+    .footer-line {
+      border-top: 1px solid #1e2d45; padding-top: 2rem;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-size: .7rem; font-weight: 400;
+      color: #3a4d6a; letter-spacing: .05em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+      .hero-decoration { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .awards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dipti Singh</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-tag">Java Developer · BFSI Domain · 5+ Years</p>
+    <h1 class="hero-name">Dipti<br><em>Singh</em></h1>
+    <p class="hero-desc">
+      Enterprise Java engineer specialising in microservices and Spring Boot for banking & fintech. Known for slashing production incidents by 25% and accelerating delivery timelines by 30%.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#experience" class="btn btn-outline">View experience</a>
+    </div>
+    <div class="hero-decoration"></div>
+  </div>
+
+  <div class="hero-right">
+    <div class="stat-card">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Years delivering scalable<br>enterprise Java systems</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">25%</div>
+      <div class="stat-label">Reduction in production<br>incidents through monitoring</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">1M+</div>
+      <div class="stat-label">Daily transactions handled<br>at 99.9% uptime</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">45%</div>
+      <div class="stat-label">DB size reduction via<br>custom archival system</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills-section" id="skills">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Technical Skills</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Java 8+</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Backend & Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Spring Boot</span>
+        <span class="skill-tag">Spring MVC</span>
+        <span class="skill-tag">REST APIs</span>
+        <span class="skill-tag">Microservices</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Databases</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">MySQL</span>
+        <span class="skill-tag">Oracle</span>
+        <span class="skill-tag">SQL Developer</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">DevOps & Tools</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Maven</span>
+        <span class="skill-tag">Jenkins</span>
+        <span class="skill-tag">Git / GitHub</span>
+        <span class="skill-tag">Apache Tomcat</span>
+        <span class="skill-tag">Linux</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend (Basic)</div>
+      <div class="skill-tags">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">jQuery</span>
+        <span class="skill-tag">React</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Messaging & Methodology</div>
+      <div class="skill-tags">
+        <span class="skill-tag">ActiveMQ</span>
+        <span class="skill-tag">Control-M</span>
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Oct 2023 – Present</div>
+      <div class="timeline-role">Technology Analyst</div>
+      <div class="timeline-company">Infosys Ltd.</div>
+      <ul class="timeline-points">
+        <li>Spearheaded microservices development for core banking solutions, reducing response time by 20%.</li>
+        <li>Partnered with business analysts to translate requirements into scalable Java-based systems.</li>
+        <li>Implemented proactive monitoring and automated testing, cutting production incidents by 25%.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Apr 2023 – Sep 2023</div>
+      <div class="timeline-role">Senior System Engineer</div>
+      <div class="timeline-company">Infosys Ltd.</div>
+      <ul class="timeline-points">
+        <li>Revamped backend Java modules, improving data processing speed by 30%.</li>
+        <li>Streamlined CI/CD pipelines; collaborated with QA/DevOps to deliver 10+ releases.</li>
+        <li>Optimised complex SQL queries, delivering 40% faster report generation.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-period">Jan 2021 – Mar 2023</div>
+      <div class="timeline-role">System Engineer</div>
+      <div class="timeline-company">Infosys Ltd.</div>
+      <ul class="timeline-points">
+        <li>Developed reusable backend components, reducing code duplication by 35%.</li>
+        <li>Designed database schemas and automated archival processes for compliance.</li>
+        <li>Maintained 99.9% uptime handling 1M+ daily transactions.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" style="background:#111d2e;">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Key Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-tag">Insurance · India</div>
+      <div class="project-title">ITRS — Indian Insurance Provider</div>
+      <div class="project-desc">Engineered Spring Boot modules and led delivery across 5+ sprints, ensuring 100% on-time release for a large Indian insurance client.</div>
+      <div class="project-metric">↓ 15% defect rate · 100% sprint on-time delivery</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Fintech · USA</div>
+      <div class="project-title">ITRS — USA Fintech Client</div>
+      <div class="project-desc">Modernised legacy Java infrastructure and introduced REST APIs for a US-based fintech firm. Facilitated requirement workshops and implemented 25+ backend enhancements.</div>
+      <div class="project-metric">↑ 20% performance improvement · 25+ enhancements</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Banking · Public Sector</div>
+      <div class="project-title">UTRS — Public Sector Bank</div>
+      <div class="project-desc">Designed a custom archival and purge system for a public sector bank, dramatically reducing database size and improving data retrieval and reporting efficiency.</div>
+      <div class="project-metric">↓ 45% DB size · ↑ 30% reporting efficiency</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="awards-section" id="awards">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Awards & Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="awards-grid" style="margin-bottom:3rem;">
+    <div class="award-card">
+      <div class="award-icon">🏆</div>
+      <div>
+        <div class="award-name">RISE Award</div>
+        <div class="award-date">November 2024</div>
+        <div class="award-desc">Honoured for exceeding project delivery expectations and earning outstanding client accolades at Infosys.</div>
+      </div>
+    </div>
+    <div class="award-card">
+      <div class="award-icon">⚡</div>
+      <div>
+        <div class="award-name">INSTA Award</div>
+        <div class="award-date">October 2022</div>
+        <div class="award-desc">Recognised for optimising delivery workflows and enabling significant team performance gains.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="certs-list">
+    <div class="cert-item"><span>✦</span> Infosys Certified Java Full Stack Developer</div>
+    <div class="cert-item"><span>✦</span> Spring Boot Developer — Infosys Internal</div>
+    <div class="cert-item"><span>✦</span> Web Development: HTML, CSS, JavaScript</div>
+    <div class="cert-item"><span>✦</span> Generative AI Basics — Infosys Internal</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header" style="justify-content:center;">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-line"></div>
+  </div>
+  <p class="contact-tagline">Let's build something <em>remarkable</em> together.</p>
+  <div class="contact-links">
+    <a href="mailto:dipti150299@gmail.com" class="contact-link">
+      ✉ dipti150299@gmail.com
+    </a>
+    <a href="tel:+919146231268" class="contact-link">
+      📞 +91-9146231268
+    </a>
+    <a href="https://linkedin.com/in/diptiisingh" target="_blank" class="contact-link">
+      🔗 LinkedIn Profile
+    </a>
+  </div>
+  <div class="footer-line">
+    © 2025 Dipti Singh · Nagpur, Maharashtra, India · Java Developer
+  </div>
+</section>
+
+<script>
+  // Scroll-triggered timeline reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.timeline-item').forEach(el => observer.observe(el));
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
